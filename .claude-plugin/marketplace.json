@@ -1,0 +1,12 @@
+{
+  "name": "fanengine",
+  "owner": { "name": "FanEngine" },
+  "description": "FanEngine for Claude: connect your fan data and run FanEngine workflows.",
+  "plugins": [
+    {
+      "name": "fanengine",
+      "source": "./plugins/fanengine",
+      "description": "The FanEngine connector plus client skills for creators, managers and their teams."
+    }
+  ]
+}
