@@ -37,3 +37,4 @@ The FanEngine plugin includes the connector. They run `/mcp`, pick `fanengine`, 
 | Sign-in fails | Use the email their invite went to. If they never set a password, or forgot it, use **Set or reset your password** on the FanEngine sign-in page. Still stuck: reply to the invite email. |
 | Claude answers without FanEngine | Click **+** in the message box, open **Connectors** and switch FanEngine on, or start the question with "Using FanEngine, ...". When Claude asks to use a FanEngine tool, click **Allow**. |
 | A manager sees the wrong creator's data | Each connection is tied to the creator picked at sign-in. Disconnect, connect again and pick the right creator. |
+| They want to stop Claude reading their FanEngine data | Remove the connector in Claude, then in FanEngine open **Settings → AI Connector** and click **Disconnect** next to the app under **Connected AI apps**. That cuts it off right away. |
