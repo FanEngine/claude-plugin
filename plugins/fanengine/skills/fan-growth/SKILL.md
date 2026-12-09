@@ -3,7 +3,6 @@ name: fan-growth
 description: "Use for 'how many new fans', 'is my list growing', 'where are my fans', 'how well do my followers convert': new fans over time, fans by location, fans captured per account, and follower conversion."
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # Fan growth
 

@@ -3,7 +3,6 @@ name: fanengine-basics
 description: "Read once per conversation before any other FanEngine skill: what fans, programs, campaigns, engagement segments, and revenue mean here, how the aggregate tool works, and how to present answers to a creator."
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # FanEngine basics
 

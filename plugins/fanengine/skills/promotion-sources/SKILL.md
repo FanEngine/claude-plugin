@@ -3,7 +3,6 @@ name: promotion-sources
 description: "Use for 'which partner or talent drove the most clicks', 'is Instagram or TikTok working better': clicks by poster, platform, and placement."
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # Promotion sources
 

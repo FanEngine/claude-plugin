@@ -3,7 +3,6 @@ name: campaign-performance
 description: "Use for 'did my launch work', 'which campaign drove the most sales or clicks': clicks, unique clickers, engagement, and revenue credited to each campaign."
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # Campaign performance
 

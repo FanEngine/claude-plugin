@@ -3,7 +3,6 @@ name: revenue-breakdown
 description: "Use for 'how much did I make', 'what sells best', 'which program earns the most': revenue over time, by program, and by product. For revenue per campaign, use campaign-performance."
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # Revenue breakdown
 

@@ -3,7 +3,6 @@ name: audience-and-programs
 description: "Use for 'how engaged is my audience', 'how many paid members do I have', 'who are my biggest spenders', 'am I losing members', 'how many of my buyers are on my list': engagement segments, members per program, new and lost members, buyers on and off the email list."
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # Audience and programs
 

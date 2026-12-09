@@ -4,7 +4,6 @@ description: "Set up a ManyChat campaign from one of FanEngine's templates in th
 allowed-tools: Read
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # Set up a ManyChat campaign with FanEngine
 

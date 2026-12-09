@@ -4,7 +4,6 @@ description: "Set up recurring reports from a creator's FanEngine data: pick rep
 allowed-tools: Read
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # Set up FanEngine reports
 

@@ -3,7 +3,6 @@ name: fan-comments
 description: "Use for 'what are people saying', 'what are fans asking about', 'how did my last post do', 'what do my buyers / top fans say', 'do followers or non-followers comment more': reading and summarizing Instagram comments, and comparing engagement across posts."
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # Fan comments
 

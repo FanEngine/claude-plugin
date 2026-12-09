@@ -4,7 +4,6 @@ description: "First-time setup in FanEngine for a creator or manager, in one sit
 allowed-tools: Read
 ---
 
-<!-- Generated from fanengine-next-app (src/app/api/mcp/_lib/skills) by `npm run skills:export`. Edit it there, not here. -->
 
 # Get set up in FanEngine
 
