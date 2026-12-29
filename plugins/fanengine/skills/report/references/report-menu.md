@@ -174,7 +174,7 @@ Compare each number with its average over the previous 4 [days / weeks]. If noth
 
 Add the ones that apply to their data as the prompt's last lines, so every run says them:
 
-- Revenue is gross: refunds aren't taken out.
+- Revenue is gross: refunds aren't taken out. A net figure (revenue minus refunds on non-affiliate sales) is available if they ask.
 - Link revenue only counts orders FanEngine could credit to the link. Discount codes fill some of the gap.
 - Imported sales history is dated by its import file. One-time imports of totals (snapshots) aren't real sales in that period; leave them out of period comparisons.
 - Product numbers can be partial if an import only kept one product per order.

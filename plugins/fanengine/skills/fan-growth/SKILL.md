@@ -10,7 +10,8 @@ A fan's `created_at` is when FanEngine first recorded them. Fans from a spreadsh
 
 - New fans per period: group fans by `created_at` bucketed by month (week for recent trends).
 - Growth of a specific program (newsletter, paid tier): use memberships instead; see the audience-and-programs skill.
-- Fans per account: aggregate `fan_account` grouped by `account_or_site.identifier`, filtered on `kind` (`captured_via` for fans an account's flow or site captured, `follows` for fans seen in its follower export) and on `first_observed_at` for a period.
+- Fans per account: aggregate `fan_account` grouped by `account_or_site.identifier`, filtered on `kind` (`captured_via` for fans an account's flow or site captured, `follows` for fans seen in its follower export) and on `first_observed_at` for a period. For current followers add `unfollowed_at` `is_null`.
+- Follower churn (who unfollowed, new followers, renamed handles): list_follower_changes, for accounts whose follower exports are imported as full lists. Without export_id it lists each full list with its counts; with export_id it returns the fans behind them. No lists means no full list was imported yet, so unfollows can't be known.
 - Follower conversion (fans captured ÷ followers): the numerator is fans first captured via an account in the period (the recipe below). The denominator is that account's follower count at the start of the period, from list_follower_snapshots with `as_of` set to the start date. Snapshots are recorded by hand on different dates, so check each row's date and name any account with no snapshot rather than treating it as zero followers.
 - Location: `state` and `country` are only as complete as the data that was imported. A blank group means no location on file; mention it if it's a large share.
 

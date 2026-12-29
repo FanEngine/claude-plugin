@@ -6,7 +6,7 @@ description: "Use for 'how much did I make', 'what sells best', 'which program e
 
 # Revenue breakdown
 
-All revenue is gross (refunds not deducted), summed from `purchase.revenue_amount` (commission on affiliate sales; see fanengine-basics).
+All revenue is gross (refunds not deducted), summed from `purchase.revenue_amount` (commission on affiliate sales; see fanengine-basics). If they ask for net, subtract sum `refund_amount` on non-affiliate rows (see fanengine-basics).
 
 - **Program revenue** only covers purchases linked to a program membership (typically paid tiers and courses imported with their program). A blank program means "not linked to a program": usually one-off product sales and store orders, but also any import that wasn't tied to a program. Break those down by product instead. Free programs have no revenue; for free vs paid member counts use the audience-and-programs skill.
 - **Snapshot revenue**: platforms imported as member snapshots record lifetime-to-date totals stamped with the import date, so they show up as one big month rather than real monthly sales. If a monthly series has a suspicious spike, check the split by attribution type (the `snapshot` share) before explaining it.

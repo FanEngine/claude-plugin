@@ -71,7 +71,7 @@ Load `references/data-files.md` and follow it: what to export, what the upload s
 
 After each upload or new connection:
 
-1. `list_imports` (limit 3). Find the upload by file name and time; read its status, rows imported, skipped and not imported (`rows_rolled_back`: rows that failed, each with its own "Row N" error), and the skip reasons and errors.
+1. `list_imports` (limit 3). Find the upload by file name and time; read its status, rows imported, skipped and not imported (`rows_rolled_back`: rows that failed, each with its own "Row N" error), the skip reasons and errors, and `warning` (set when most rows were skipped).
 2. Re-run the Step 2 query for what changed and compare it with the "before" numbers.
 3. Compare both with the counts they gave you for the file.
 
