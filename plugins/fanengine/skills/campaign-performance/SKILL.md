@@ -11,6 +11,7 @@ Look at three things per campaign, in this order: reach (clicks), engagement (fa
 - **Clicks** count every click, including repeats by the same fan. **Unique clickers** only counts known fans, and social links are usually anonymous, so unique clickers can be much lower than clicks. Say so if the gap is large.
 - **Credited revenue**: `direct` (e.g. a discount code at checkout) plus `implied` (bought shortly after clicking the campaign's link). Implied is an estimate; mention that when it's most of the total.
 - **Discount codes**: stored uppercase, so filter with uppercase values. Only Shopify, Stripe and Tixr orders using a code registered on a campaign (list_campaigns shows each campaign's codes) are credited `direct` at checkout; imported spreadsheet rows keep the code but are credited later, like any other import. One order can span several purchase rows, so count orders with count_distinct on `order_id`, not count.
+- **Emails sent from FanEngine** each have their own campaign, named after the email. For one email, call email_results: it gives Customer.io's opens, clicks, bounces and unsubscribes together with FanEngine's clicks, sign-ups and credited revenue. The recipes below compare emails with every other campaign.
 - To focus on one campaign, filter on `campaign.name` (use `like` with % for a partial name). Call list_campaigns only if the name is ambiguous.
 
 ## Recipes
