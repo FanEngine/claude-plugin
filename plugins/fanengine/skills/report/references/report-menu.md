@@ -123,10 +123,10 @@ Counts only. Don't include fan names or contact details.
 
 - **Answers:** Are my social accounts growing or losing followers?
 - **Needs:** follower counts recorded more than once (`list_follower_snapshots`).
-- **Schedule:** weekly, the day after follower counts are usually recorded.
+- **Schedule:** weekly.
 
 ```
-Using the FanEngine connector, show follower counts for each of my social accounts: the latest count, the change since the previous count, and the trend over the last 8 counts. Flag any account that lost followers. Compare follower growth with new fans in FanEngine over the same period, to show how well followers turn into fans I can reach.
+Using the FanEngine connector, show follower counts for each of my social accounts: the latest count and its date, the change since about a week earlier, and the trend over the last 8 weeks. Flag any account that lost followers. Compare follower growth with new fans in FanEngine over the same period, to show how well followers turn into fans I can reach.
 Counts only.
 [Caveats]
 ```
@@ -179,7 +179,7 @@ Add the ones that apply to their data as the prompt's last lines, so every run s
 - Imported sales history is dated by its import file. One-time imports of totals (snapshots) aren't real sales in that period; leave them out of period comparisons.
 - Product numbers can be partial if an import only kept one product per order.
 - A buyer's order count and first order leave out imported lifetime totals (snapshots), but their last order date and total spend include them. Items bought together count as one order, and refunded orders still count.
-- Follower counts are only as frequent as they're recorded.
+- Instagram follower counts update daily once data collection is approved. Other platforms' counts are only as frequent as they're recorded.
 - Ticket counts from a file with no quantity column count one ticket per row.
 
 ## Not available yet

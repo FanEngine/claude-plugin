@@ -78,6 +78,7 @@ This is the first change in their ManyChat account. Right before it, tell them: 
 2. **The webhook key.** Call `set_manychat_webhook_secret`. FanEngine writes the secret into the `fe_secret` bot field (creating it if needed); you never see it. It returns the ManyChat account name (check it's the account from Step 5) and `bot_field_ids` for the FanEngine bot fields that exist.
    - "No ManyChat API key is connected": they connect one (`references/connect.md`, section 3), then call it again.
    - "No webhook secret yet": the FanEngine team issues it once per creator. Offer to ask with `log_feedback`, and tell them to come back to this chat once it's issued; everything done so far is kept.
+   - "ManyChat refused the change": calling it again won't help, and don't set `fe_secret` any other way. Stop here, offer to tell FanEngine with `log_feedback`, and tell them to come back to this chat once it's fixed; everything done so far is kept.
 3. **The other bot fields**: `fe_creator_id` (the creator's FanEngine ID) and `fe_account_handle` (their Instagram handle without @). Set the ones in `bot_field_ids`; create the missing ones with their values. Then call `set_manychat_webhook_secret` again (safe to repeat) to get all three IDs. **Never list bot fields**: the listing shows the secret's value.
 
 ## Step 7: Build the flow (draft)

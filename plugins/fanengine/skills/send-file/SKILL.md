@@ -96,17 +96,17 @@ Only after the file is imported.
 
 Give one of two results:
 
-- **Looks right:** the rows imported are about what the file held, and anything skipped has a reason that makes sense (rows with no email, for example).
+- **Looks right:** the rows imported are about what the file held, and anything skipped has a reason that makes sense (rows with no email, for example). Then suggest one thing to ask, based on what just landed: call `read_skill` with name `onboard` and file `references/next-prompts.md`, pick from the matching table, and offer to run it now.
 - **Needs a look:** say what doesn't add up, in plain words. The usual signs are rows that didn't go in, most rows skipped, an import that ran but added nothing, or revenue up with far fewer purchases than order lines. Tell them not to send or upload the same file again, since that can count things twice, and offer Step 6.
 
 The FanEngine team also reviews imports, so this isn't the only check.
 
 ## Step 6: Tell FanEngine
 
-Use `log_feedback` for a file that needs a look, something FanEngine couldn't take in, sending files not being switched on, or a confusing screen.
+Use `log_feedback` for a file that needs a look, something FanEngine couldn't take in, sending files not being switched on, or a confusing screen. Offer it without being asked when the same step fails twice, a **Review this import** box appears that they can't confirm a fix for, or they say they're confused or want to give up. Offer once per problem.
 
 1. Draft the note and show it first: the file name, the platform, what happened, what they expected. Counts only: no fan names, emails, phone numbers or rows.
 2. Send it only after they say yes.
-3. Tell them it was sent. Don't promise a reply time.
+3. Tell them it was sent and pass on what the tool says about follow-up. Don't promise anything faster.
 
 End by reminding them to delete the exported files, and any cleaned copies, from their computer.

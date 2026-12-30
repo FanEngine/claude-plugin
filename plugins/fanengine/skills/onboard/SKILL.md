@@ -15,6 +15,7 @@ Walk a creator, or a manager working for one, from "just connected" to seeing th
 
 - Plain words, second person, one step at a time. Say what's next and why, and roughly how long it takes.
 - Use the names on the FanEngine screens: **Data Import**, **Send files to FanEngine**, **CSV upload**, **Integrations**, **Overview**. Tool names, field names and status codes (`aggregate`, `no_rows`, "rolled back") are for you, never for them.
+- **One data ask at a time.** Never hand them a list of files to collect. Ask for one thing, get it in, show them what it's good for, then ask for the next.
 - If they use a technical word you'd otherwise avoid (webhook, API key), explain it in one line the first time.
 
 ## Use only FanEngine
@@ -51,7 +52,7 @@ Tell them in two or three lines what FanEngine already has and how recent it is.
 
 Then ask which platforms they use for their email list or newsletter; for selling (store, checkout, tickets, memberships); for social and DMs (ManyChat, for example); and anything else holding fan names, emails or orders. Managers: also ask who holds the login for each, since connecting needs that person.
 
-Make a short checklist and confirm it. **Order it so the two must-haves come first: their main email list and their purchase history.** Take each must-have all the way through (connect or upload, then check) before starting on anything else, so the session is useful even if it ends early.
+Put their platforms in order yourself: **the two must-haves first, their main email list and their purchase history**, then a follower export for each social account, then the rest. Tell them only the first one and roughly how many come after it, not the whole list. Finish what can be finished today on each one before you ask for the next, so the session is useful even if it ends early. A file that has arrived and is waiting for the FanEngine team to import it counts as finished for now: say so, move on, and check it once it's in.
 
 ## Step 3: Connect a platform
 
@@ -65,7 +66,7 @@ Load `references/integrations.md` and find the platform. It says what the connec
 
 ## Step 4: Send a file
 
-Load `references/data-files.md` and follow it: what to export, what to ask first, and how to send it. A file sent to the FanEngine team is checked in Step 5 once they've imported it; one they imported themselves can be checked right away.
+Load `references/data-files.md` and follow it: which file to ask for, where to find it, what to ask first, and how to send it. A file sent to the FanEngine team is checked in Step 5 once they've imported it; one they imported themselves can be checked right away.
 
 ## Step 5: Check what landed
 
@@ -77,18 +78,33 @@ After each import or new connection (for a file sent to the FanEngine team, `lis
 
 Give one of two results, in plain words:
 
-- **Looks right:** the counts went up by about what the file held, and anything skipped has a reason that makes sense (for example, rows with no email).
-- **Needs a look:** say plainly what doesn't add up. For you, the usual signs are a status of `partial` or `failed`, rows not imported, most rows skipped, `no_rows` (it ran but wrote nothing, usually wrong column matches or fans needed first), or revenue up with far fewer purchases than order lines. To them, say it as "some rows didn't go in" or "the upload ran but added nothing". Tell them not to upload the same file again, since that can count things twice, and offer to send the team a note.
+- **Looks right:** the counts went up by about what the file held, and anything skipped has a reason that makes sense (for example, rows with no email). Then use `references/next-prompts.md` to suggest one thing to ask, based on what just landed.
+- **Needs a look:** say plainly what doesn't add up. For you, the usual signs are a status of `partial` or `failed`, rows not imported, most rows skipped, `no_rows` (it ran but wrote nothing, usually wrong column matches or fans needed first), or revenue up with far fewer purchases than order lines. To them, say it as "some rows didn't go in" or "the upload ran but added nothing". Tell them not to upload the same file again, since that can count things twice, and offer to send the team a note (see **When they're stuck**).
 
 Mention that the FanEngine team also reviews new uploads, so this isn't the only check.
 
-## Step 6: A first answer
+## Step 6: A first answer, then the next ask
 
-1. Call `list_skills`, then `read_skill` for `fanengine-basics`.
-2. Offer two or three questions that fit what just landed (for example "Who are my best repeat buyers?" or "How has my list grown month by month?"). Answer the one they pick with the matching skill.
-3. Tip: starting a question with "Using FanEngine, ..." makes sure Claude uses it.
+1. When they take a suggestion from Step 5, answer it the way `references/next-prompts.md` says. If nothing has landed yet, give them one prompt to try once it's in. For a connection, say when the first data should arrive (`references/integrations.md`). For a sent file, don't give a date: they can ask "what happened to my file?" any time.
+2. Go back to Step 3 or 4 for the next platform on your list. Tie the ask to what it adds: "Send your orders and I can tell you how many of your buyers are on this list." This comes before anything in item 3.
+3. Once both must-haves are in and they don't want to add more now, offer what's under **When their data is in** in `references/next-prompts.md`.
+4. Tip, once: starting a question with "Using FanEngine, ..." makes sure Claude uses it.
 
-End with a short recap: what's connected, what landed, what's still open and who has it (them or the FanEngine team). Remind them to delete exported files from their computer.
+When they're done or want to stop, end with a short recap: what's connected, what landed, what's still open and who has it (them or the FanEngine team), and one prompt to try next time. Remind them to delete exported files from their computer.
+
+## When they're stuck
+
+Offer to send the FanEngine team a note as soon as one of these happens. Don't wait to be asked:
+
+- **The same step fails twice**, even if the error is different the second time.
+- **A Review this import box appears** and they can't confirm the fix from the file or the platform.
+- **An import needs a look** (Step 5), or a connection has brought in nothing after the time `references/integrations.md` gives.
+- **They say they're lost or frustrated, or ask for a person.** If they're only unsure about a word or a screen, explain it first, and offer if that didn't help.
+- **They want to stop with a must-have they couldn't finish**, or they come back and are held up at the same step. Ask first whether a note already went out.
+
+Not stuck: a file that arrived and is waiting for the FanEngine team, a first failure with a fix you know, an empty account on day one, or a question you can answer.
+
+Say what you'd send and what happens next: "This has failed twice, so I don't think it's you. Want me to send the FanEngine team a note? They'll follow up outside this chat." Then follow **Sending something to FanEngine** below. Offer once per problem. If they say no, leave it and carry on; offer again only if something new goes wrong. Either way, move on to the next thing they can do, so one stuck step doesn't end the session.
 
 ## Sending something to FanEngine
 
@@ -96,4 +112,4 @@ Use `log_feedback` for anything the team has to do or know: a platform they set 
 
 1. Draft the note and show it first: what happened, which platform or file name, what they expected. Counts only: no fan names, emails, phone numbers or rows from a file.
 2. Send it only after they say yes. Mark it urgent only when they're blocked today.
-3. Tell them it was sent and pass on what the tool says about follow-up. Don't promise a reply time; if they haven't heard back in a couple of days, they can reply to their FanEngine invite email.
+3. Tell them it was sent and pass on what the tool says about follow-up, including how soon the team usually replies, if it says. Don't add a time of your own; if they haven't heard back in a couple of days, they can reply to their FanEngine invite email.

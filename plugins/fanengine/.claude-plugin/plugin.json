@@ -1,7 +1,7 @@
 {
   "name": "fanengine",
   "displayName": "FanEngine",
-  "version": "0.1.12",
+  "version": "0.1.14",
   "description": "The FanEngine connector plus client skills for creators, managers and their teams.",
   "author": {
     "name": "FanEngine"
