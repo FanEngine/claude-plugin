@@ -14,8 +14,8 @@ Send to the fans who open the creator's emails first. It shows inboxes that peop
 | Quiet fans | left out | Got 4 or more emails in 4 months and opened none | Big news only, with the FanEngine team |
 
 - For the next group, draft a copy of the email (`copy_from_email_id`) and pass the first send in `skip_fans_who_got`, so nobody gets it twice.
-- Groups update on their own from Customer.io's record of opens and clicks. Mail scanners and Apple Mail's automatic opens don't count.
-- **Already emailing from another tool?** Customer.io hasn't seen those opens, so the best fans group starts out empty. The FanEngine team can build it from the other tool's export: offer `log_feedback`. Never ask the creator to paste emails into the chat.
+- Groups update on their own from the email system's record of opens and clicks. Mail scanners and Apple Mail's automatic opens don't count.
+- **Already emailing from another tool?** FanEngine's email system hasn't seen those opens, so the best fans group starts out empty. The FanEngine team can build it from the other tool's export: offer `log_feedback`. Never ask the creator to paste emails into the chat.
 - Never add people who unsubscribed. FanEngine leaves out anyone who opted out of email.
 
 ## Send slowly

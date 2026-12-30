@@ -1,13 +1,13 @@
 ---
 name: emails
-description: "Write and send an email to a creator's fans from their Customer.io, in their brand template: draft it from a segment, add their words, photos and a button, send a test, run the checks, then send or schedule it. Covers sending to the best fans first, sending slowly while a new address warms up, testing two subject lines, follow-up sequences when a fan joins a segment, saved formats for repeat emails, and reading the results. Use when someone says \"email my fans\", \"send a newsletter\", \"draft an email\", \"send this to my top buyers\", \"schedule an email for Friday\", \"test two subject lines\", \"set up a welcome series\", \"how did my last email do\", or \"send the weekly roundup\"."
+description: "Write and send an email to a creator's fans from their email account, in their brand template: draft it from a segment, add their words, photos and a button, send a test, run the checks, then send or schedule it. Covers sending to the best fans first, sending slowly while a new address warms up, testing two subject lines, follow-up sequences when a fan joins a segment, saved formats for repeat emails, and reading the results. Use when someone says \"email my fans\", \"send a newsletter\", \"draft an email\", \"send this to my top buyers\", \"schedule an email for Friday\", \"test two subject lines\", \"set up a welcome series\", \"how did my last email do\", or \"send the weekly roundup\"."
 allowed-tools: Read
 ---
 
 
 # Write and send an email
 
-FanEngine writes the email into the creator's Customer.io, in the brand template the FanEngine team built for them (logo, colors, fonts, footer and unsubscribe link). Every link becomes a FanEngine tracked link, so clicks and sales are credited to the email. Nothing goes to fans until the creator approves a summary.
+FanEngine writes the email in its email system for the creator, in the brand template the FanEngine team built for them (logo, colors, fonts, footer and unsubscribe link). Every link becomes a FanEngine tracked link, so clicks and sales are credited to the email. Nothing goes to fans until the creator approves a summary.
 
 Follow the five steps in order. The email tools' own descriptions say how each call works; this skill says what to ask and what to tell the creator. Before a creator's first send, read [references/recommendations.md](references/recommendations.md): it explains best fans first, sending slowly and subject tests in words you can pass on.
 
@@ -15,14 +15,14 @@ If a tool says email sending isn't set up for this creator, the FanEngine team h
 
 Talk to the creator in their words, not the tools': "preview line", not preheader; "a check that sends nothing", not dry run.
 
-Creators may ask "using Customer.io" to write, test, pace, test subject lines on or send an email, because that's where their emails live. Do all of that with FanEngine's email tools, never by changing Customer.io directly: only FanEngine's tools track the links, apply the per-fan limit, pace a new address and ask the creator before anything goes out.
+Do everything an email needs (writing, testing, pacing, subject tests, sending) with FanEngine's email tools, never around them: only FanEngine's tools track the links, apply the per-fan limit, pace a new address and ask the creator before anything goes out.
 
 ## 1. Pick who gets it
 
-An email goes to one segment, and the segment must be in Customer.io first.
+An email goes to one segment, and the segment must be set up for email first.
 
-- `list_segments` shows the creator's segments; `destinations` says which are in Customer.io.
-- No segment yet: build one with the `segments` skill (`read_skill` segments), then send it to Customer.io with `add_segment_destination`.
+- `list_segments` shows the creator's segments; `destinations` says which are set up for email.
+- No segment yet: build one with the `segments` skill (`read_skill` segments), then send it for email with `add_segment_destination`.
 
 ## 2. Draft it
 
@@ -30,10 +30,13 @@ Ask what the email is about, then write it with the creator, in their voice: the
 
 - **Repeat emails:** start from a saved format (`list_email_formats`) or an earlier email (`list_emails`). When `draft_email` suggests saving a format, offer it.
 - **Subject line:** short, 25 to 45 characters, plus a preview line, the sentence inboxes show after it.
-- **Photos** must be links (https). If the creator names a photo the FanEngine team put in their Customer.io assets, or one in their shared folder, ask them for its link (in Customer.io's Assets, copy the image's link). If they only have files on their computer, ask for a link to each (their store or site usually has one), or ask the FanEngine team to add the photos (`log_feedback`). Give each photo alt text saying what's in it.
+- **Photos** can be ones the creator sent to FanEngine, or links (https). Call `list_drops` with status `photo` to see the photos they've sent, and put one in an image block by its name (`photo`). To add one from their computer, they can drop a PNG, JPG or GIF under "Send files to FanEngine" on their Data Import page, or you can send it with `prepare_data_upload`; it's ready a few minutes later. If sending files isn't turned on for them, ask for a link to each photo (their store or site usually has one), or ask the FanEngine team to add the photos (`log_feedback`). Give each photo alt text saying what's in it.
 - **Button:** a few words that say what happens ("Shop the drop", "Get tickets").
+- **Discount code:** ask if the email gives fans one. Links are tracked on their own, but a code is just text: register it with `add_email_discount_code` after drafting, so orders that use it are credited to the email. A code can be on only one campaign, so suggest a new code for each email. To fix a mistyped code or move one to another email, use `remove_email_discount_code`.
 
-Call `draft_email`. Show the creator the draft in plain words, including the sites the links go to (`link_hosts`), and change it with `update_email_draft` until they're happy.
+Call `draft_email`, then `preview_email` so the creator sees the email as it will look, brand template included. Some apps show a preview window with Desktop, Small screen and Dark mode buttons, and some show only text. You can't tell which the creator sees, so never say a preview is showing: mention that the window, if it appeared, has those buttons. Also say in plain words what's in it, including the sites the links go to (`link_hosts`). Change it with `update_email_draft` and preview again until they're happy.
+
+The preview shows a made-up fan in the personal fields, and its links can't be clicked. Its dark mode is close to, but not exactly, what each inbox shows. If no preview appeared, the test send shows the email in their real inbox.
 
 ## 3. Send a test
 
@@ -44,6 +47,9 @@ Any change to the draft needs a new test.
 ## 4. Run the checks
 
 Call `check_email` and tell the creator every finding in plain words. Blocking findings stop the send until fixed: fix, test again, check again. Warnings are theirs to weigh. If a finding is about the template itself, such as a missing mailing address in the footer, offer `log_feedback`: the FanEngine team fixes those.
+
+- The tracked links finding reads only the email's own blocks, never the brand template, and names the links it means. Don't guess at the header or footer. Run `update_email_draft` with the same blocks to remake the links, check again, and if the same link still fails, offer `log_feedback`.
+- "Text may be hard to read in dark mode" (or Outlook dark mode) comes from the brand template's colors, not from what the creator wrote. It doesn't block the send: mention it once and move on. The creator can see it with `preview_email`'s Dark mode button. If the creator wants it changed, offer `log_feedback`.
 
 ## 5. Send or schedule it
 
@@ -58,7 +64,7 @@ What to watch for in the dry run:
 - **It goes out over several days** (sending slowly, while the address warms up): point out anything time-sensitive in the email, like a sale end date, since some fans get it days later. Only skip it if the creator asks after seeing the plan.
 - **Refused as too big:** send to the best fans first (`audience: best`), then the next group later. See the recommendations.
 - **Refused because the address has no opens yet** (often a creator coming from another email tool): send to everyone in a smaller segment, and offer `log_feedback` so the FanEngine team can build the best fans group from their old tool's export.
-- **"Segment still building":** the first send sets up FanEngine's engagement groups in Customer.io. Wait a few minutes and try again.
+- **"Segment still building":** the first send sets up FanEngine's engagement groups in the creator's email account. Wait a few minutes and try again.
 - **Another email to the same segment within 24 hours:** send both only if the creator says so.
 - **1,000 or more people at a normal pace:** offer to test a second subject line (`subject_b`), one the creator approves. Pass it again with `confirm`.
 
@@ -66,7 +72,7 @@ A scheduled email can be taken off the schedule with `cancel_email` until it goe
 
 ## After it's sent
 
-`list_emails` shows when Customer.io has finished sending. Wait a full day, then report how it did. Count opens and clicks by real people (`human_opened`, human clicks), not the raw open count, and lead with clicks and revenue.
+`list_emails` shows when the email system has finished sending. Wait a full day, then report how it did. Count opens and clicks by real people (`human_opened`, human clicks), not the raw open count, and lead with clicks and revenue.
 
 | The creator asks | Use |
 |---|---|
@@ -83,8 +89,10 @@ If more than 2 in 100 emails bounced, or anyone marked it as spam, and it's stil
 A sequence sends a series of emails to each fan when they join a segment, such as a welcome series for new sign-ups.
 
 1. `draft_email_sequence` with the segment and the steps in order: each an email, or a wait of whole days between them, ending with an email.
-2. Test and check every email in it; `list_email_sequences` shows which are done.
+2. Preview, test and check every email in it; `list_email_sequences` shows which are done.
 3. `start_email_sequence`, the same way as a send: dry run, tell the creator, then `confirm` with the code only after their yes. If they want fans already in the segment to get it too (`include_existing`), say how many get the first email right away.
+
+If the sequence gives fans a discount code, register it with `add_email_discount_code` and the `sequence_id`.
 
 A started sequence's emails can't be edited. Pausing takes every fan partway through out of it for good, and stopping ends it: tell the creator that and get their yes before either.
 
@@ -92,6 +100,6 @@ A started sequence's emails can't be edited. Pausing takes every fan partway thr
 
 > **Creator:** Email my VIP list about Friday's show.
 >
-> **You:** `list_segments` → "VIP buyers" is in Customer.io → `draft_email` → shows the draft → `send_test_email` → `check_email` (nothing blocking) → `send_email` without `confirm`.
+> **You:** `list_segments` → "VIP buyers" is set up for email → `draft_email` → `preview_email` → `send_test_email` → `check_email` (nothing blocking) → `send_email` without `confirm`.
 >
 > "Ready when you are: 'Are you coming Friday?' goes to VIP buyers today, 6,200 people. Fans who got your last 4 emails and opened none are left out, so they don't hurt where your emails land. Want to test a second subject line, like 'I'll see you Friday'? A fifth of the list would get one of the two, and a day later the one with more opens goes to everyone else. Shall I send it?"

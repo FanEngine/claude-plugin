@@ -11,6 +11,7 @@ A fan's `created_at` is when FanEngine first recorded them. Fans from a spreadsh
 - New fans per period: group fans by `created_at` bucketed by month (week for recent trends).
 - Growth of a specific program (newsletter, paid tier): use memberships instead; see the audience-and-programs skill.
 - Fans per account: aggregate `fan_account` grouped by `account_or_site.identifier`, filtered on `kind` (`captured_via` for fans an account's flow or site captured, `follows` for fans seen in its follower export) and on `first_observed_at` for a period. For current followers add `unfollowed_at` `is_null`.
+- New followers by the day they followed: aggregate `fan_account` with `kind` `follows`, filtered and grouped on `followed_at` (recipe below). `followed_at` comes from the follow date in the creator's follower files, so it's empty for follows no imported file dated, and for fans from files without a follow date column. Never use `first_observed_at` for this: for follows it's the date of the file, not of the follow. Day buckets are UTC days. For one day in the creator's own time zone, filter `followed_at` from that midnight to the next with the zone's offset (e.g. `2026-12-17T00:00:00-08:00` for Pacific) instead of bucketing. The counts include people who have since unfollowed; add `unfollowed_at` `is_null` for only those still following.
 - Follower churn (who unfollowed, new followers, renamed handles): list_follower_changes, for accounts whose follower exports are imported as full lists. Without export_id it lists each full list with its counts; with export_id it returns the fans behind them. No lists means no full list was imported yet, so unfollows can't be known.
 - Follower conversion (fans captured ÷ followers): the numerator is fans first captured via an account in the period (the recipe below). The denominator is that account's follower count at the start of the period, from list_follower_snapshots with `as_of` set to the start date. Snapshots are recorded by hand on different dates, so check each row's date and name any account with no snapshot rather than treating it as zero followers.
 - Location: `state` and `country` are only as complete as the data that was imported. A blank group means no location on file; mention it if it's a large share.
@@ -18,6 +19,49 @@ A fan's `created_at` is when FanEngine first recorded them. Fans from a spreadsh
 ## Recipes
 
 The dates in these recipes are placeholders, not defaults: replace every date with the period the user asked about. If they gave no period, drop the date filter or state the period you chose. Keep the shape; raise `limit` if a wider range could return more rows.
+
+### How many people followed my accounts each day last week?
+
+Call `aggregate` with:
+
+```json
+{
+  "entity": "fan_account",
+  "filters": [
+    {
+      "field": "kind",
+      "op": "=",
+      "value": "follows"
+    },
+    {
+      "field": "followed_at",
+      "op": ">=",
+      "value": "2026-12-11"
+    },
+    {
+      "field": "followed_at",
+      "op": "<",
+      "value": "2026-12-18"
+    }
+  ],
+  "group_by": [
+    "account_or_site.identifier",
+    "followed_at:day"
+  ],
+  "metrics": [
+    {
+      "fn": "count"
+    }
+  ],
+  "order_by": {
+    "field": "followed_at_day",
+    "dir": "asc"
+  },
+  "limit": 100
+}
+```
+
+Days are UTC. If every count is zero or the account is missing, no imported follower file for it had a follow date column.
 
 ### How many new fans did I add each month?
 

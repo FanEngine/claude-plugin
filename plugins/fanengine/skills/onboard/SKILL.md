@@ -1,6 +1,6 @@
 ---
 name: onboard
-description: "First-time setup in FanEngine for a creator or manager, in one sitting: check the FanEngine connector, see where their data stands, connect their platforms, upload their files, check what landed, and get a first answer from their own data. Use when someone is new or just got access and says \"get me set up in FanEngine\", \"help me onboard\", \"I'm new to FanEngine\", \"I just got access to FanEngine, what do I do\", or \"how do I get my data into FanEngine\"."
+description: "First-time setup in FanEngine for a creator or manager, in one sitting: check the FanEngine connector, see where their data stands, connect their platforms, send their files, check what landed, and get a first answer from their own data. Use when someone is new or just got access and says \"get me set up in FanEngine\", \"help me onboard\", \"I'm new to FanEngine\", \"I just got access to FanEngine, what do I do\", or \"how do I get my data into FanEngine\"."
 allowed-tools: Read
 ---
 
@@ -9,12 +9,12 @@ allowed-tools: Read
 
 Walk a creator, or a manager working for one, from "just connected" to seeing their own data in FanEngine. Every step is something they can do themselves. Where a step needs the FanEngine team, say so plainly and keep going with the rest.
 
-**One task, not onboarding?** If they ask for one specific thing ("connect my Stripe", "did my upload work"), do just that step (Step 3 or Step 5) and offer the rest afterwards. Don't run the whole flow on them.
+**One task, not onboarding?** If they ask for one specific thing ("connect my Stripe", "did my upload work"), do just that step (Step 3, Step 5, or the `send-file` skill for a file) and offer the rest afterwards. Don't run the whole flow on them.
 
 ## How to talk to them
 
 - Plain words, second person, one step at a time. Say what's next and why, and roughly how long it takes.
-- Use the names on the FanEngine screens: **Data Import**, **CSV upload**, **Integrations**, **Overview**. Tool names, field names and status codes (`aggregate`, `no_rows`, "rolled back") are for you, never for them.
+- Use the names on the FanEngine screens: **Data Import**, **Send files to FanEngine**, **CSV upload**, **Integrations**, **Overview**. Tool names, field names and status codes (`aggregate`, `no_rows`, "rolled back") are for you, never for them.
 - If they use a technical word you'd otherwise avoid (webhook, API key), explain it in one line the first time.
 
 ## Use only FanEngine
@@ -25,7 +25,7 @@ Use only FanEngine's tools for onboarding. Never call other connectors the user 
 
 - **Never ask for a key, secret or password in chat.** Keys go straight from the other platform into the FanEngine screen. If one gets pasted anyway, tell them to treat it as exposed: delete it in the platform it came from and make a new one.
 - **Fan contact details come back masked** (j***@gmail.com). That's on purpose. Never ask for unmasked emails or phone numbers.
-- **Don't ask for their files.** Ask for counts instead (rows, orders, date range), which their spreadsheet or the platform's export screen shows. If they attach a file anyway, use it only for counts and columns, never read fans back into the chat, and don't save it anywhere.
+- **Don't ask for their files in the chat.** Files go straight to FanEngine (Step 4). Ask for counts instead (rows, orders, date range), which their spreadsheet or the platform's export screen shows. If they attach a file anyway, use it only for counts and columns, never read fans back into the chat, and don't save it anywhere.
 - **Fan data files don't belong on personal machines.** Remind them once, at the end, to delete exported files from their computer.
 
 ## Step 1: Check the connector
@@ -59,17 +59,17 @@ Load `references/integrations.md` and find the platform. It says what the connec
 
 - **They can connect it:** they open the platform's page on **Data Import → Integrations** and follow its numbered steps. You explain anything confusing. If someone else holds the login (a developer, or the creator for a manager), suggest sending them the page.
 - **The FanEngine team sets it up:** say so, offer to send a note (see **Sending something to FanEngine**), and move on.
-- **No connection exists:** upload a file instead (Step 4).
+- **No connection exists:** send a file instead (Step 4).
 
 "Connected" on the page only means the key is saved. It's done when data shows up: run the check in `references/integrations.md`, or note when the first data should arrive and check again later in the session.
 
-## Step 4: Upload a file
+## Step 4: Send a file
 
-Load `references/data-files.md` and follow it: what to export, what the upload screen asks, and when to stop. Then go to Step 5.
+Load `references/data-files.md` and follow it: what to export, what to ask first, and how to send it. A file sent to the FanEngine team is checked in Step 5 once they've imported it; one they imported themselves can be checked right away.
 
 ## Step 5: Check what landed
 
-After each upload or new connection:
+After each import or new connection (for a file sent to the FanEngine team, `list_drops` says whether it's imported yet):
 
 1. `list_imports` (limit 3). Find the upload by file name and time; read its status, rows imported, skipped and not imported (`rows_rolled_back`: rows that failed, each with its own "Row N" error), the skip reasons and errors, and `warning` (set when most rows were skipped).
 2. Re-run the Step 2 query for what changed and compare it with the "before" numbers.

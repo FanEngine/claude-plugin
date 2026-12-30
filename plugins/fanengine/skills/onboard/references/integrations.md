@@ -2,7 +2,7 @@
 
 Load this in Step 3. Each platform has a page on **Data Import → Integrations** with numbered steps; they follow the page, so this file only covers what the page doesn't: what it brings in, whether it brings in history, what they need first, how to check it worked, and what's left out.
 
-Most connections bring in **new** data from now on. Where a platform doesn't bring in history, plan a file upload for the past (Step 4).
+Most connections bring in **new** data from now on. Where a platform doesn't bring in history, plan to send a file for the past (Step 4).
 
 "Check it worked" means: run the query and compare it with the Step 2 numbers.
 
@@ -30,7 +30,7 @@ Where it says **FanEngine sets this up**, offer to send the team a note (SKILL.m
 ### Kit
 
 - **Brings in:** signups, unsubscribes, tags and sequences from their Kit list. Unsubscribes go on their FanEngine opt-out list.
-- **History:** no. For their existing list, also upload a subscriber export.
+- **History:** no. For their existing list, also send a subscriber export.
 - **They need:** a Kit API key, which FanEngine uses once to set up the connection in Kit and then throws away.
 - **Check it worked:** after the next signup or tag change, `aggregate` fan_activity, filter `platform` = `kit`, `count` and `max` of `occurred_at`.
 - **Left out:** email opens, purchases made through Kit, and custom fields (only email, first name and Kit id are kept). Resubscribing in Kit doesn't take someone off the FanEngine opt-out list. Switching to a different Kit account: FanEngine sets this up.
@@ -38,14 +38,14 @@ Where it says **FanEngine sets this up**, offer to send the team a note (SKILL.m
 ### Shopify
 
 - **Brings in:** store orders as purchases (one per item ordered) and refunds. Discount codes credit orders to campaigns.
-- **History:** no. For past orders, also upload a Shopify orders export.
+- **History:** no. For past orders, also send a Shopify orders export.
 - **Two ways the page can look:** a button to connect the FanEngine Shopify app (FanEngine has prepared it for their store; they click it and approve in Shopify), or steps to add two webhooks in Shopify themselves. A webhook is how Shopify tells FanEngine about each new order.
 - **They need:** Shopify admin access.
 - **Check it worked:** the page shows the date of the last order received. Or `aggregate` purchase, filter `source` = `shopify`, `count` and `max` of `purchased_at`.
 
-### Customer.io (their own account)
+### Email reporting (their own email service)
 
-- **Only if they run their own Customer.io.** If FanEngine runs it for them, the page is read-only: FanEngine sets this up.
+- **Only if they send fan emails from their own email service account, not through FanEngine.** It's the email card on the Integrations page, the one that records email opens, clicks and unsubscribes. If FanEngine runs their email for them, the card is read-only and FanEngine sets it up. Not sure which applies? Offer `log_feedback` so the FanEngine team can check.
 - **Brings in:** email opens, clicks, conversions, bounces, spam complaints, unsubscribes and resubscribes. Unsubscribes and spam complaints go on their FanEngine opt-out list.
 - **History:** no.
 - **Check it worked:** after the page's **Send a test**, `aggregate` fan_activity, filter `platform` = `email`, `count` and `max` of `occurred_at`.
@@ -72,10 +72,10 @@ The page shows **Needs secret** until FanEngine issues their webhook secret: Fan
 ## FanEngine sets these up
 
 - **Tixr:** keys come through their Tixr account rep. FanEngine then pulls ticket orders and refunds every hour.
-- **Anything else with an API.** FanEngine may be able to add it; meanwhile, upload a file.
+- **Anything else with an API.** FanEngine may be able to add it; meanwhile, send a file.
 
-## No connection: upload a file
+## No connection: send a file
 
 Email platforms such as Flodesk, Beehiiv, Mailchimp and Substack; membership platforms such as Patreon; affiliate platforms such as LTK, ShopMy and Amazon; social follower exports. Go to Step 4.
 
-Affiliate platforms usually export sales by product, not by buyer. Those files add revenue but can't tie sales to individual fans; say so before they upload.
+Affiliate platforms usually export sales by product, not by buyer. Those files add revenue but can't tie sales to individual fans; say so before they send one.
