@@ -1,6 +1,6 @@
 ---
 name: fan-growth
-description: "Use for 'how many new fans', 'is my list growing', 'where are my fans', 'how well do my followers convert': new fans over time, fans by location, fans captured per account, and follower conversion."
+description: "Use for 'how many new fans', 'where are new fans coming from', 'is my list growing', 'where are my fans', 'how well do my followers convert': new fans over time and by source, fans by location, fans captured per account, and follower conversion."
 ---
 
 
@@ -9,11 +9,12 @@ description: "Use for 'how many new fans', 'is my list growing', 'where are my f
 A fan's `created_at` is when FanEngine first recorded them. Fans from a spreadsheet import are all dated the day of the import, so a month with a sudden, unusually large count is usually an import rather than real growth. Point that out instead of reporting it as growth.
 
 - New fans per period: group fans by `created_at` bucketed by month (week for recent trends).
+- New fans by source: group fans by `first_source`, filtered on `created_at` for the period. Each fan counts once, under the first place FanEngine saw them, and keeps that source when they turn up elsewhere later (a follower who gives an email in a DM flow stays a follower). describe_schema lists the values. Sources ending in `_follower` or `_file` came from uploaded files and are dated the day of the upload, so report them on their own line. The first sync after connecting a tool or turning on comment collection (`circle`, `stripe`, `shopify`, `tixr`, `kit`, `*_comment`) can also date existing people to that day: call a one-time spike in one of these the connection, not growth. For Instagram as a whole, give `instagram_comment` and, next to it, `dm_flow` (usually Instagram, but the source doesn't record which app the DM came from), with uploaded Instagram files apart. `email_file` and `unknown` mean the original source isn't known; say so instead of guessing. A blank source is a fan FanEngine hasn't labeled yet: show it as "not labeled yet" so the parts add up.
 - Growth of a specific program (newsletter, paid tier): use memberships instead; see the audience-and-programs skill.
 - Fans per account: aggregate `fan_account` grouped by `account_or_site.identifier`, filtered on `kind` (`captured_via` for fans an account's flow or site captured, `follows` for fans seen in its follower export) and on `first_observed_at` for a period. For current followers add `unfollowed_at` `is_null`.
 - New followers by the day they followed: aggregate `fan_account` with `kind` `follows`, filtered and grouped on `followed_at` (recipe below). `followed_at` comes from the follow date in the creator's follower files, so it's empty for follows no imported file dated, and for fans from files without a follow date column. Never use `first_observed_at` for this: for follows it's the date of the file, not of the follow. Day buckets are UTC days. For one day in the creator's own time zone, filter `followed_at` from that midnight to the next with the zone's offset (e.g. `2026-12-17T00:00:00-08:00` for Pacific) instead of bucketing. The counts include people who have since unfollowed; add `unfollowed_at` `is_null` for only those still following.
 - Follower churn (who unfollowed, new followers, renamed handles): list_follower_changes, for accounts whose follower exports are imported as full lists. Without export_id it lists each full list with its counts; with export_id it returns the fans behind them. No lists means no full list was imported yet, so unfollows can't be known.
-- Follower conversion (fans captured ÷ followers): the numerator is fans first captured via an account in the period (the recipe below). The denominator is that account's follower count at the start of the period, from list_follower_snapshots with `as_of` set to the start date. Instagram counts are collected daily once data collection is approved; the rest are recorded by hand on different dates. So check each row's date and `stale` flag, and name any account with no snapshot rather than treating it as zero followers.
+- Follower conversion (fans captured ÷ followers): the numerator is fans first captured via an account in the period (the recipe below). The denominator is that account's follower count at the start of the period, from list_follower_snapshots with `as_of` set to the start date. Instagram and YouTube counts are collected daily once data collection is approved (YouTube rounds counts of 1,000 and up down to their first three digits, so 1,234 shows as 1,230); the rest are recorded by hand on different dates. So check each row's date and `stale` flag, and name any account with no snapshot rather than treating it as zero followers.
 - Location: `state` and `country` are only as complete as the data that was imported. A blank group means no location on file; mention it if it's a large share.
 
 ## Recipes
@@ -94,6 +95,39 @@ Call `aggregate` with:
 ```
 
 Ordered oldest first, so a long range with a low limit drops the newest months; keep the limit above the number of months.
+
+### Where did my new fans come from last week?
+
+Call `aggregate` with:
+
+```json
+{
+  "entity": "fan",
+  "filters": [
+    {
+      "field": "created_at",
+      "op": ">=",
+      "value": "2026-12-21"
+    },
+    {
+      "field": "created_at",
+      "op": "<",
+      "value": "2026-12-28"
+    }
+  ],
+  "group_by": [
+    "first_source"
+  ],
+  "metrics": [
+    {
+      "fn": "count"
+    }
+  ],
+  "limit": 30
+}
+```
+
+Give connected tools and pages first, then uploads (names ending in _follower or _file) as their own line, then unknown and not labeled yet.
 
 ### Which states do most of my fans live in?
 

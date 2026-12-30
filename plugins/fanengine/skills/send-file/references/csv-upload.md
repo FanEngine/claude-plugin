@@ -20,7 +20,7 @@ Write a short card before they start, from the file's columns and what they told
    - **Sales type:** **Direct** for their own sales, **Affiliate** for commissions on another company's sales (then match the commission column too).
    - **Money values are in:** **Dollars (19.99)** or **Cents (1999)**.
    - **Program:** which list or membership the people in the file belong to.
-   - **Account** and **Date the list was exported:** for a follower export. Tick **This file is the full follower list** when it's the account's complete export: FanEngine then compares it with the last full list and records unfollows, new followers and renamed handles. Map a **Fan: Follow date** column if the export has one (renamed handles need it), and match fans by handle, not email.
+   - **Account** and **Date the list was exported:** for a follower export. **Is this the full follower list?** also needs an answer. Say yes only when it's the account's complete export: FanEngine then compares it with the last full list and records unfollows, new followers and renamed handles. Map a **Fan: Follow date** column if the export has one (renamed handles need it), and match fans by handle, not email.
 5. **Before they click import,** go through the card with them. They can read out the settings, or share a screenshot of the settings and column matches. The screen shows a few rows from the file, so ask them to crop or cover those first. If anything differs from the card, fix it before going on.
 6. They import and wait for the result: **Import complete**, **Import complete, but most rows were skipped**, **Import partially complete**, or **Import failed**, with a line per type showing rows imported, skipped and any errors, and a list of why rows were skipped.
 

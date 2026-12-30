@@ -33,7 +33,7 @@ Use only FanEngine's tools for onboarding. Never call other connectors the user 
 
 **Always start here, every time, before anything else: call `describe_schema`.** This applies to every caller (creator, manager or FanEngine team) and to returning users too. Don't skip it because FanEngine tools appear to be available; the call is what confirms the connection works and who it's for. If it works, FanEngine is connected; go to Step 2.
 
-If you have no FanEngine tools, or the call fails with a sign-in error, help them connect: load `references/connect-claude.md` and walk them through it. Once connected, they start a **new chat** and say "Help me get set up in FanEngine", which picks this up again at Step 1.
+If you have no FanEngine tools, or the call fails with a sign-in error, help them connect: load the guide for the assistant they're using, `references/connect-claude.md` (Claude) or `references/connect-chatgpt.md` (ChatGPT), and walk them through it. Once connected, they start a **new chat** and say "Help me get set up in FanEngine", which picks this up again at Step 1.
 
 If they can't sign in to FanEngine at all, you can't send the team a note yet (that needs the connector). Tell them to reply to their FanEngine invite email, or contact whoever invited them.
 
@@ -88,7 +88,7 @@ Mention that the FanEngine team also reviews new uploads, so this isn't the only
 1. When they take a suggestion from Step 5, answer it the way `references/next-prompts.md` says. If nothing has landed yet, give them one prompt to try once it's in. For a connection, say when the first data should arrive (`references/integrations.md`). For a sent file, don't give a date: they can ask "what happened to my file?" any time.
 2. Go back to Step 3 or 4 for the next platform on your list. Tie the ask to what it adds: "Send your orders and I can tell you how many of your buyers are on this list." This comes before anything in item 3.
 3. Once both must-haves are in and they don't want to add more now, offer what's under **When their data is in** in `references/next-prompts.md`.
-4. Tip, once: starting a question with "Using FanEngine, ..." makes sure Claude uses it.
+4. Tip, once: starting a question with "Using FanEngine, ..." makes sure their assistant uses it.
 
 When they're done or want to stop, end with a short recap: what's connected, what landed, what's still open and who has it (them or the FanEngine team), and one prompt to try next time. Remind them to delete exported files from their computer.
 

@@ -111,9 +111,10 @@ Counts and totals only. Don't include buyer names or contact details.
 ```
 Using the FanEngine connector, give me my weekly fan growth for last week (Monday to Sunday, [time zone]):
 1. New fans, compared with the week before and the 4-week average.
-2. New fans by the account or page that brought them in, and by platform.
-3. Clicks on my FanEngine links by platform.
-4. How many of my buyers are on my email list, and how that changed.
+2. New fans by where they were first seen (first_source), with fans from uploaded files and unknown ones listed apart. Point out a one-time jump from connecting a tool instead of calling it growth.
+3. Fans captured by each of my accounts and pages. This can include people I already had, so it won't add up to new fans.
+4. Clicks on my FanEngine links by platform.
+5. How many of my buyers are on my email list, and how that changed.
 End with one takeaway about which channel is growing fastest.
 Counts only. Don't include fan names or contact details.
 [Caveats]
@@ -179,7 +180,7 @@ Add the ones that apply to their data as the prompt's last lines, so every run s
 - Imported sales history is dated by its import file. One-time imports of totals (snapshots) aren't real sales in that period; leave them out of period comparisons.
 - Product numbers can be partial if an import only kept one product per order.
 - A buyer's order count and first order leave out imported lifetime totals (snapshots), but their last order date and total spend include them. Items bought together count as one order, and refunded orders still count.
-- Instagram follower counts update daily once data collection is approved. Other platforms' counts are only as frequent as they're recorded.
+- Instagram and YouTube follower counts update daily once data collection is approved. Other platforms' counts are only as frequent as they're recorded. YouTube rounds counts of 1,000 and up down to their first three digits (1,234 shows as 1,230), so a small drop after an exact count isn't lost subscribers.
 - Ticket counts from a file with no quantity column count one ticket per row.
 
 ## Not available yet

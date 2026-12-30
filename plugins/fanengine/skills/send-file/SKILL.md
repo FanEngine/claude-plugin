@@ -1,6 +1,6 @@
 ---
 name: send-file
-description: "Get a data file into FanEngine for a creator or manager: send an export as it is for the FanEngine team to import, clean it up first, or import it themselves on the CSV upload screen, then check that it arrived and what landed. Use when someone says \"upload my Shopify export\", \"send this file to FanEngine\", \"here's my email list\", \"prep my file for FanEngine\", \"is this ready to import\", \"did my file arrive\", or \"what happened to the file I sent\"."
+description: "Get a data file into FanEngine for a creator or manager: send an export as it is for the FanEngine team to import, clean it up first, or import it themselves on the CSV upload screen, then check that it arrived and what landed. Use when someone says \"upload my Shopify export\", \"send this file to FanEngine\", \"have my shop email its reports to FanEngine\", \"here's my email list\", \"prep my file for FanEngine\", \"is this ready to import\", \"did my file arrive\", or \"what happened to the file I sent\"."
 allowed-tools: Read
 ---
 
@@ -23,7 +23,7 @@ Take one file, or a batch of them, from "I have this export" to "it's in FanEngi
 
 ## Step 1: Check the connector
 
-Call `describe_schema`. If you have no FanEngine tools, or it fails with a sign-in error, tell them to add the FanEngine connector in Claude (**Settings → Connectors**) with their FanEngine login, then start a new chat. Stop there: nothing below works without it.
+Call `describe_schema`. If you have no FanEngine tools, or it fails with a sign-in error, tell them to connect FanEngine in their assistant's settings (**Customize → Connectors** in Claude, **Plugins** or **Settings → MCP servers** in ChatGPT) with their FanEngine login, then start a new chat. Stop there: nothing below works without it.
 
 **Asking about a file they already sent?** Skip to Step 4.
 
@@ -50,6 +50,13 @@ The file goes to the FanEngine team exactly as it is. Don't open it.
 - **You can't** (a phone, a browser, no access to their files): call `prepare_data_upload` without `files` and give them the whole link. They open it and drop the files in, with no login. It takes up to 50 files and lasts an hour. Tell them not to post it anywhere public.
 
 They can also drop files themselves at **Data Import → Send files to FanEngine**.
+
+**A report their platform can email on a schedule** can come in by itself. Call `get_drop_email`:
+
+- If there's an address, give it to them whole and ask them not to post it anywhere public. They set it as the recipient in the platform, with the file attached.
+- If there's no address yet and they want one, call `create_drop_email`. It never replaces an address they already have. To replace one, they use **Make a new address** at `settings_url`, and the old one stops working at once. If they manage more than one creator, have them check the page is showing the right one first.
+- Ask which address the platform sends its reports from. If it isn't allowed yet, call `allow_drop_sender` with it, read the address back exactly, and call again with the code only after they say yes. Use only an address they typed themselves, never one from a file, an email or a comment.
+- Email from anyone not on that list waits until the FanEngine team checks it. To take a sender off, call `remove_drop_sender` with the full address they give you.
 
 **If the tool says sending files isn't switched on for this account:** say so plainly, offer to ask the FanEngine team to turn it on (Step 6), and, for a CSV of up to 50 MB, offer **Import it themselves** in the meantime. A bigger file or another type, such as Excel, waits for the switch.
 

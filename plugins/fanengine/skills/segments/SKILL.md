@@ -36,7 +36,7 @@ Common requests, as rules:
 Notes:
 
 - Ids (campaigns, links, accounts) come from `list_campaigns`, `list_links` and `list_posters`. Never guess one.
-- `within_days` counts back from now in whole days.
+- `within_days` counts back from now in whole days. YouTube comment dates are approximate (YouTube only shows ages like "1 year ago"), so on YouTube comments it can match fans whose comment is really older; say so when a segment depends on it.
 - "Top X%" ranks the creator's buyers by lifetime revenue. Fans who never bought are never in it. Buyers tied at the cutoff are all in, so "top 10%" can come out a little over 10%; `preview_segment`'s `percentile_check` shows the share it actually matched.
 - Revenue is lifetime revenue in the creator's currency, before refunds are taken out.
 - A segment doesn't need emails. Only say a fan "can be emailed" when they have one.
@@ -59,7 +59,7 @@ Never ask the creator to paste emails into the chat, and never read the file's c
 
 Limits: 5 links waiting at once, 20 uploads a day, and 50,000 new fans a day from uploads. If an upload fails, its partial segment is removed, so upload again with a new link. `list_imports` shows uploaded lists as "Segment list".
 
-Uploading needs a shell. If there is none (a phone, or Claude on the web), say the list has to be uploaded from a computer with Claude Code or Claude Desktop, or sent to the FanEngine team (offer `log_feedback`).
+Uploading means running a command on their computer. If you can't (on a phone or in a web browser, usually), say the list has to be uploaded from a desktop app that can run commands, such as Claude Code or Codex, or sent to the FanEngine team (offer `log_feedback`).
 
 ## 4. Check it
 

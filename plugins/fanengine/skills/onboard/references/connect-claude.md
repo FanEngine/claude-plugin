@@ -1,12 +1,13 @@
 # Connect FanEngine to Claude
 
-Load this when the FanEngine tools aren't available or sign-in fails (Step 1). When they're connected, they start a new chat and say "Help me get set up in FanEngine".
+Load this when they're using Claude and the FanEngine tools aren't available or sign-in fails (Step 1). When they're connected, they start a new chat and say "Help me get set up in FanEngine".
 
 ## What they need
 
 - A Claude account. Any plan works.
 - Their FanEngine login: the email their invite went to, and their password.
 - The connector address: `https://app.fanengine.ai/api/mcp`
+- Before they connect, in Claude's privacy settings (`https://claude.ai/settings/data-privacy-controls`), make sure **Help improve Claude** is off. Otherwise what Claude reads from FanEngine may be used to train future models.
 - About 5 minutes, at claude.ai on a computer. Once added, it also works in the Claude desktop and mobile apps.
 
 ## Free, Pro or Max plan

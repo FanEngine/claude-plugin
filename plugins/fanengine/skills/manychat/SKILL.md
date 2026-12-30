@@ -72,7 +72,7 @@ Use `dry_run` on each call first and check the result, then run it for real.
 
 Create only what's missing. Load `references/manychat-rules.md` first.
 
-This is the first change in their ManyChat account. Right before it, tell them: "Claude will now ask to use ManyChat to make changes. It may show a warning about the connector; click Allow to continue." The warning can be alarming mid-setup if it comes with no notice.
+This is the first change in their ManyChat account. Right before it, tell them: "You'll now be asked to let me use ManyChat to make changes. There may be a warning about the connector; click Allow to continue." The warning can be alarming mid-setup if it comes with no notice.
 
 1. **Contact fields** (text): `fe_campaign_id`, `offer_url`, `fan_engine_id`, `ig_username`, `fe_flow_name`, plus `fe_interest` and `fe_flow_stage` for link + interest + email. **Tag**: `FanEngine Webhooks`. Get their IDs from the contact field and tag listings; create the missing fields as text fields.
 2. **The webhook key.** Call `set_manychat_webhook_secret`. FanEngine writes the secret into the `fe_secret` bot field (creating it if needed); you never see it. It returns the ManyChat account name (check it's the account from Step 5) and `bot_field_ids` for the FanEngine bot fields that exist.
