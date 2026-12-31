@@ -16,18 +16,18 @@ Load this when they're using Claude and the FanEngine tools aren't available or 
 2. Click **+ Add**, then **Add custom connector**.
 3. Name it `FanEngine` and paste the connector address.
 4. Keep the suggested settings, click **Continue**, then **Add**.
-5. Click **Connect**, sign in with their FanEngine login, and approve.
+5. Click **Connect**, sign in with their FanEngine login, accept FanEngine's terms if asked, and approve.
 
 ## Team or Enterprise plan
 
 Only the workspace owner can add a custom connector.
 
 1. They send the owner the connector address and ask them to add it as a custom connector named `FanEngine`.
-2. Once it's added, they go to **Customize → Connectors**, find FanEngine, click **Connect**, and sign in with their own FanEngine login.
+2. Once it's added, they go to **Customize → Connectors**, find FanEngine, click **Connect**, and sign in with their own FanEngine login (accepting FanEngine's terms if asked).
 
 ## In Claude Code
 
-The FanEngine plugin includes the connector. They run `/mcp`, pick `fanengine`, and sign in with their FanEngine login.
+The FanEngine plugin includes the connector. They run `/mcp`, pick `fanengine`, and sign in with their FanEngine login (accepting FanEngine's terms if asked).
 
 ## When it doesn't work
 

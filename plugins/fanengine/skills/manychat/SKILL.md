@@ -35,15 +35,19 @@ You use two connectors: **FanEngine** (campaign, tracked link, flow) and **ManyC
 
 ## Step 2: What they want
 
+**Show, then ask.** Unless they already told you which template they want, call `preview_manychat_flow` with no template first: in apps that support it, the creator sees the three link templates as cards with their messages, and can tap one. Then ask the questions below one at a time, in this order, and **call `preview_manychat_flow` again after every answer or copy change that shows in it** (all but the link) with everything decided so far (template, keyword, posts, replies, interest answers, copy), so the picture always matches. You can't tell whether a preview appeared: never say one is showing, and keep each question self-contained so the chat works on its own. If the result lists `problems`, tell them in plain words and fix them together before moving on. `still_to_choose` is only what you haven't asked yet: keep to the order below, and have it empty before Step 3.
+
 Ask only what you can't infer from what they already said:
 
-1. **Template**: link, link + email, link + interest + email, or new follower welcome.
+1. **Template**: link, link + email, link + interest + email, or new follower welcome. (A tapped card arrives as "Use the <name> template.")
 2. **Keyword** (link templates): one word, like DROP.
 3. **Which posts** (link templates): all posts, the next post, or one post (they paste its link).
 4. **Link** (link templates): where fans should land. For their store or an affiliate link, suggest adding tracking tags (`utm_source=instagram&utm_medium=dm&utm_campaign=<campaign>`), since FanEngine sends fans to it exactly as given. If you add tags, show them the final link with the tags and say you added them; never add them silently.
 5. **The interest question** (link + interest + email): the question and its 3 answers. Answers are buttons, so each is under 20 characters, one line. Each answer is saved as written unless they want a shorter word saved for it (for example the button "Getting motivated" saved as "motivation"); saved answers must differ, and FanEngine stores them in lowercase. Offer the default question ("Quick one so I can send you more of what you like: which of these are you most into?") if they don't have one.
 6. **What fans get for their email** (link + email, link + interest + email): one line, like "early access to drops". The email ask must say it and say they can unsubscribe; never leave the template's `[WHAT THEY GET]` in.
-7. **Copy**: show the default messages once, short, and ask "Use these, or change anything?". Limits: DMs with a button up to 640 characters, other messages up to 2,000, button labels under 20 characters. The 3 public comment replies can stay default unless they want to change them.
+7. **Copy**: list the messages once, short, from the preview's `what_fans_see`, and ask "Use these, or change anything?". Limits: DMs with a button up to 640 characters, other messages up to 2,000, button labels under 20 characters. The 3 public comment replies can stay default unless they want to change them; the defaults are "Thanks! Check your DMs for the link 🙌", "Just sent it! Check your DMs" and "It's in your DMs now!".
+
+Before Step 3, call `preview_manychat_flow` once more with every answer, list what fans will get in a few short lines from `what_fans_see`, and ask "This is what your fans will see. Look right?"
 
 ## Step 3: The plan (wait for the yes)
 
@@ -95,17 +99,18 @@ This is the first change in their ManyChat account. Right before it, tell them: 
 
 ## Step 8: Trigger
 
-Link templates: add a comment trigger (`feed_comment_trigger`) with the post scope from Step 2, the keyword in upper, lower and title case, and the 3 public replies. The welcome template's trigger is added by hand (Step 9).
+Link templates: add a comment trigger (`feed_comment_trigger`) with the post scope from Step 2, the keyword in upper, lower and title case, and the 3 public replies from the last preview. The welcome template's trigger is added by hand (Step 9).
 
 ## Step 9: Hand-off
 
 Say it's saved as a draft, not live, and give the ManyChat link from the tool's `url` field. Then:
 
 1. Read through the flow in ManyChat.
-2. Welcome only: open the automation in ManyChat, add a **New Follower** trigger (Instagram), and save.
-3. When they say "publish it", publish (or they publish in ManyChat). Remind them it goes live to everyone at once.
-4. Test from a second Instagram account, not the creator's, **that follows the creator** (the first DM may not reach an account that doesn't follow them), and read the DMs in the **Instagram phone app** (Instagram on the web may not show them). Link templates: comment the keyword on a post in scope, open the DM, tap the link; for link + interest + email, tap an answer. Link only asks nothing more, so the test ends at the click. Welcome: follow the account. The test fan and click will appear in their numbers; note the test handle so they recognize it.
-5. Run the FanEngine check yourself: `aggregate` on `fan_activity` and `click` for the campaign. Link + email: the email ask arrives 6 hours later. Link + interest + email: it arrives right after the answer (or 4 hours after an unanswered question). Tell them to answer it with an `@example.invalid` address and come back and say "check my test".
-6. Link + interest + email: the answer is saved as the fan's **profile answer**, in lowercase. To count answers: `aggregate` on `fan_activity`, filtered to `platform` manychat and `external_campaign_id` = the flow's `flow_name`, with `profile_answer` not null, grouped by `profile_answer`, counting distinct `fan_id`. To build a segment of one answer, use a filter rule `has_activity_matching` with `{ platform: 'manychat', profile_answer: '<answer>' }`.
+2. Link templates: write the comment word into the post's caption yourself (like "Comment DROP and I'll send you the link"). Nothing here posts it for you.
+3. Welcome only: open the automation in ManyChat, add a **New Follower** trigger (Instagram), and save.
+4. When they say "publish it", publish (or they publish in ManyChat). Remind them it goes live to everyone at once.
+5. Test from a second Instagram account, not the creator's, **that follows the creator** (the first DM may not reach an account that doesn't follow them), and read the DMs in the **Instagram phone app** (Instagram on the web may not show them). Link templates: comment the keyword on a post in scope, open the DM, tap the link; for link + interest + email, tap an answer. Link only asks nothing more, so the test ends at the click. Welcome: follow the account. The test fan and click will appear in their numbers; note the test handle so they recognize it.
+6. Run the FanEngine check yourself: `aggregate` on `fan_activity` and `click` for the campaign. Link + email: the email ask arrives 6 hours later. Link + interest + email: it arrives right after the answer (or 4 hours after an unanswered question). Tell them to answer it with an `@example.invalid` address and come back and say "check my test".
+7. Link + interest + email: the answer is saved as the fan's **profile answer**, in lowercase. To count answers: `aggregate` on `fan_activity`, filtered to `platform` manychat and `external_campaign_id` = the flow's `flow_name`, with `profile_answer` not null, grouped by `profile_answer`, counting distinct `fan_id`. To build a segment of one answer, use a filter rule `has_activity_matching` with `{ platform: 'manychat', profile_answer: '<answer>' }`.
 
 If something doesn't arrive, check `references/manychat-rules.md`, then offer to send FanEngine a note with `log_feedback`.

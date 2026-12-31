@@ -13,7 +13,7 @@ Load this when they're using ChatGPT and the FanEngine tools aren't available or
 If FanEngine is listed under **Plugins** in ChatGPT, use this. There's no address to paste.
 
 1. Open **Plugins**, find FanEngine and install it.
-2. When ChatGPT asks to connect FanEngine, sign in with their FanEngine login and approve.
+2. When ChatGPT asks to connect FanEngine, sign in with their FanEngine login, accept FanEngine's terms if asked, and approve.
 3. Start a new chat, type **@** and pick FanEngine.
 
 On a workspace plan, an admin may have to allow the plugin first.
@@ -25,13 +25,13 @@ If FanEngine isn't listed, this works on any plan, unless their workspace blocks
 1. Open **Settings → MCP servers** and click **Add server**.
 2. Name it `FanEngine`, choose **Streamable HTTP** and paste `https://app.fanengine.ai/api/mcp`.
 3. Save, then click **Restart**.
-4. Click **Authenticate**, sign in with their FanEngine login and approve.
+4. Click **Authenticate**, sign in with their FanEngine login, accept FanEngine's terms if asked, and approve.
 
 ## On chatgpt.com
 
 Adding a server by address on the web is mainly for workspace plans.
 
-- **Business, Enterprise or Edu:** an admin or owner (or an Enterprise or Edu member an admin has allowed) opens **Plugins**, clicks **+**, then **Add custom MCP server**. They name it `FanEngine`, paste the same address, choose OAuth if asked, accept the notice and click **Create as a plugin**. An admin or owner then publishes it to the workspace, and each person signs in with their own FanEngine login.
+- **Business, Enterprise or Edu:** an admin or owner (or an Enterprise or Edu member an admin has allowed) opens **Plugins**, clicks **+**, then **Add custom MCP server**. They name it `FanEngine`, paste the same address, choose OAuth if asked, accept the notice and click **Create as a plugin**. An admin or owner then publishes it to the workspace, and each person signs in with their own FanEngine login (accepting FanEngine's terms if asked).
 - **Pro:** the same steps, but the connection can only read. Creating anything, sending files and sending the FanEngine team a note won't work, so the desktop app is the better choice.
 
 Menus change; if what they see doesn't match, ask what their screen shows rather than guessing.

@@ -13,7 +13,7 @@ Load this when a connector is missing, sign-in fails, or `set_manychat_webhook_s
 1. In claude.ai, open **Customize → Connectors**, click **+ Add**, then **Add custom connector**.
 2. Name it `FanEngine` and paste `https://app.fanengine.ai/api/mcp`.
 3. Keep the suggested settings, click **Continue**, then **Add**.
-4. Click **Connect**, sign in with their FanEngine login, and approve.
+4. Click **Connect**, sign in with their FanEngine login, accept FanEngine's terms if asked, and approve.
 
 ## 2. ManyChat connector (Claude)
 
@@ -40,7 +40,7 @@ Start a new chat, click **+** in the message box, open **Connectors** and switch
 
 Use the ChatGPT desktop app, which works on any plan unless their workspace blocks it. Both connections have to be able to make changes, and on chatgpt.com that's only so for some plans.
 
-1. **FanEngine:** if it's listed under **Plugins**, install it there and sign in. Otherwise open **Settings → MCP servers**, click **Add server**, name it `FanEngine`, choose **Streamable HTTP** and paste `https://app.fanengine.ai/api/mcp`. Save, click **Restart**, then **Authenticate** and sign in with their FanEngine login.
+1. **FanEngine:** if it's listed under **Plugins**, install it there and sign in. Otherwise open **Settings → MCP servers**, click **Add server**, name it `FanEngine`, choose **Streamable HTTP** and paste `https://app.fanengine.ai/api/mcp`. Save, click **Restart**, then **Authenticate** and sign in with their FanEngine login (accepting FanEngine's terms if asked).
 2. **ManyChat:** the same way: look under **Plugins** first, otherwise add a server named `Manychat` with `https://mcp.manychat.com/mcp`. Log in to ManyChat and click **Allow**.
 3. Start a new chat and ask again.
 

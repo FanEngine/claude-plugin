@@ -30,13 +30,34 @@ Ask what the email is about, then write it with the creator, in their voice: the
 
 - **Repeat emails:** start from a saved format (`list_email_formats`) or an earlier email (`list_emails`). When `draft_email` suggests saving a format, offer it.
 - **Subject line:** short, 25 to 45 characters, plus a preview line, the sentence inboxes show after it.
-- **Photos** can be ones the creator sent to FanEngine, or links (https). Call `list_drops` with status `photo` to see the photos they've sent, and put one in an image block by its name (`photo`). To add one from their computer, they can drop a PNG, JPG or GIF under "Send files to FanEngine" on their Data Import page, or you can send it with `prepare_data_upload`; it's ready a few minutes later. If sending files isn't turned on for them, ask for a link to each photo (their store or site usually has one), or ask the FanEngine team to add the photos (`log_feedback`). Give each photo alt text saying what's in it.
+- **Photos** can come from this chat, the creator's own files, or a website. See "Add photos" below. Give each photo alt text saying what's in it.
 - **Button:** a few words that say what happens ("Shop the drop", "Get tickets").
 - **Discount code:** ask if the email gives fans one. Links are tracked on their own, but a code is just text: register it with `add_email_discount_code` after drafting, so orders that use it are credited to the email. A code can be on only one campaign, so suggest a new code for each email. To fix a mistyped code or move one to another email, use `remove_email_discount_code`.
 
 Call `draft_email`, then `preview_email` so the creator sees the email as it will look, brand template included. Some apps show a preview window with Desktop, Small screen and Dark mode buttons, and some show only text. You can't tell which the creator sees, so never say a preview is showing: mention that the window, if it appeared, has those buttons. Also say in plain words what's in it, including the sites the links go to (`link_hosts`). Change it with `update_email_draft` and preview again until they're happy.
 
 The preview shows a made-up fan in the personal fields, and its links can't be clicked. Its dark mode is close to, but not exactly, what each inbox shows. If no preview appeared, the test send shows the email in their real inbox.
+
+### Add photos
+
+An email can use two kinds of photo: one sent to FanEngine, by its name (`photo`), or one on a public website, by its https link (`url`, or `image_url` for a product). Both work in image blocks and product grids. Call `list_drops` with status `photo` first: the photo they mean may already be there.
+
+| The photo is | What to do |
+|---|---|
+| Pasted or attached in this chat | Seeing the photo isn't enough to put it in the email: the file has to be sent to FanEngine. Send it as below. |
+| In their Google Drive, Dropbox or another connected app | Use the connector to find the right photo and agree on it with them. Opening it there only shows it to you, so the file still has to be sent as below. Never ask them to make a private file public for this. |
+| On a website, such as their store | Use the image's own https link, not the page it's on. It must open without a login and be a PNG, JPG or GIF under 2 MB, at most 4096 pixels on each side. If it's bigger, save it and send it to FanEngine as below. For a photo that isn't from their own site or store, ask if they have the right to use it. |
+
+To send a photo to FanEngine:
+
+1. **You can run commands and the photo is a file you can reach there:** call `prepare_data_upload` with its name and exact size, and run the command it returns. If the connected app can give you a download link, save the photo from it first. Never type out a photo's contents yourself.
+2. **You can't, or the command can't reach FanEngine:** call `prepare_data_upload` without `files` and give the creator the whole link. They open it and pick the photo, with no login. In many apps this is the way even for a photo they already pasted, so say why you're asking for it again: "I can see your photo, but I need you to add it here so it can go in the email."
+
+They can also drop it under **Send files to FanEngine** on their Data Import page. Photos must be PNG or JPG up to 10 MB, or GIF up to 2 MB. FanEngine makes a big PNG or JPG smaller so emails can use it; it can't do that for GIFs. Give the file a clear name before sending, since that becomes the photo's name. It's ready a few minutes later: check `list_drops` with status `photo`, then use its `photo_name`. If it isn't there by then, call `list_drops` without a status: a photo marked `cant_use` comes with the reason and how to fix it (iPhone HEIC photos and WebP images have to be saved as JPG or PNG first).
+
+Send a photo to FanEngine rather than using a link when they'll use it again. A temporary download link stops working, which breaks a saved format or a copy of the email.
+
+If sending files isn't turned on for them, use a link from their store or site, or ask the FanEngine team to add the photos (`log_feedback`).
 
 ## 3. Send a test
 
@@ -56,7 +77,7 @@ Call `check_email` and tell the creator every finding in plain words. Blocking f
 Ask when it should go out. For a set time, ask their time zone if you don't know it.
 
 1. Call `send_email` without `confirm`. It sends nothing and returns what would happen.
-2. Tell the creator, in plain words: when, to which segment and group, how many people, the pace, any subject test, and every warning. Don't read out the confirmation code. Stop and ask if it's good to go.
+2. Tell the creator, in plain words: when, to which segment and group, how many people, the pace, any subject test, what it uses in credits, and every warning. Don't read out the confirmation code. Stop and ask if it's good to go.
 3. Only when they reply yes to that summary, call `send_email` again with the same arguments and `confirm` set to the code it returned. A "send it" said before they saw the summary doesn't count, and you never confirm for them.
 
 What to watch for in the dry run:
@@ -66,6 +87,7 @@ What to watch for in the dry run:
 - **Refused because the address has no opens yet** (often a creator coming from another email tool): send to everyone in a smaller segment, and offer `log_feedback` so the FanEngine team can build the best fans group from their old tool's export.
 - **"Segment still building":** the first send sets up FanEngine's engagement groups in the creator's email account. Wait a few minutes and try again.
 - **Another email to the same segment within 24 hours:** send both only if the creator says so.
+- **Not enough credits:** say how many it needs and how many are left. It can still go out, and going over isn't charged, so it's the creator's call.
 - **1,000 or more people at a normal pace:** offer to test a second subject line (`subject_b`), one the creator approves. Pass it again with `confirm`.
 
 A scheduled email can be taken off the schedule with `cancel_email` until it goes out. One that's going out (often over several days, while the address warms up) can be paused with `pause_email`, then resumed with `resume_email` or stopped for good with `cancel_email`. Pausing needs no yes; resuming and stopping each need the creator's yes first. A sent email can't be undone.
@@ -90,7 +112,7 @@ A sequence sends a series of emails to each fan when they join a segment, such a
 
 1. `draft_email_sequence` with the segment and the steps in order: each an email, or a wait of whole days between them, ending with an email.
 2. Preview, test and check every email in it; `list_email_sequences` shows which are done.
-3. `start_email_sequence`, the same way as a send: dry run, tell the creator, then `confirm` with the code only after their yes. If they want fans already in the segment to get it too (`include_existing`), say how many get the first email right away.
+3. `start_email_sequence`, the same way as a send: dry run, tell the creator, then `confirm` with the code only after their yes. If they want fans already in the segment to get it too (`include_existing`), say how many get the first email right away, and what that uses in credits.
 
 If the sequence gives fans a discount code, register it with `add_email_discount_code` and the `sequence_id`.
 
